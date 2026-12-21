@@ -62,7 +62,11 @@ export async function pickQuestions(
     query = roundType === "behavioral" ? query.eq("role", "all") : query.eq("role", role);
     const { data, error } = await query;
     if (error) throw new Error(error.message);
-    return shuffle((data ?? []) as BankQuestion[]).slice(0, wantedNew);
+    const picked = shuffle((data ?? []) as BankQuestion[]).slice(0, wantedNew);
+    if (picked.length < wantedNew) {
+      throw new Error(`The ${roundType.replaceAll("_", " ")} question bank needs ${wantedNew} questions.`);
+    }
+    return picked;
   }
   const wanted = roundType === "coding" ? CODING_QUESTION_COUNT : WRITING_QUESTION_COUNT;
   const type = roundType === "coding" ? "coding" : "theory";
@@ -126,7 +130,11 @@ export async function pickQuestions(
     }
   }
 
-  return picked.slice(0, wanted);
+  const result = picked.slice(0, wanted);
+  if (result.length < wanted) {
+    throw new Error(`The ${roundType} question bank needs ${wanted} questions.`);
+  }
+  return result;
 }
 
 export type ScoredAnswer = {

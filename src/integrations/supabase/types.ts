@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       answers: {
         Row: {
+          answer_correct: boolean | null
           communication_score: number | null
           completeness_score: number | null
           confidence_score: number | null
@@ -26,6 +27,7 @@ export type Database = {
           position: number
           question_id: number
           session_id: string
+          supplemental_scores: Json | null
           technical_score: number | null
           time_taken_seconds: number
           timed_out: boolean
@@ -34,6 +36,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          answer_correct?: boolean | null
           communication_score?: number | null
           completeness_score?: number | null
           confidence_score?: number | null
@@ -44,6 +47,7 @@ export type Database = {
           position: number
           question_id: number
           session_id: string
+          supplemental_scores?: Json | null
           technical_score?: number | null
           time_taken_seconds?: number
           timed_out?: boolean
@@ -51,6 +55,7 @@ export type Database = {
           user_text: string
         }
         Update: {
+          answer_correct?: boolean | null
           communication_score?: number | null
           completeness_score?: number | null
           confidence_score?: number | null
@@ -61,6 +66,7 @@ export type Database = {
           position?: number
           question_id?: number
           session_id?: string
+          supplemental_scores?: Json | null
           technical_score?: number | null
           time_taken_seconds?: number
           timed_out?: boolean
@@ -490,6 +496,7 @@ export type Database = {
           overall_score: number | null
           question_ids: NonNullable<Json>
           role: string
+          round_question_ids: NonNullable<Json>
           round_type: string
           started_at: string
           status: string
@@ -503,6 +510,7 @@ export type Database = {
           overall_score?: number | null
           question_ids?: NonNullable<Json>
           role: string
+          round_question_ids?: NonNullable<Json>
           round_type: string
           started_at?: string
           status?: string
@@ -515,6 +523,7 @@ export type Database = {
           overall_score?: number | null
           question_ids?: NonNullable<Json>
           role?: string
+          round_question_ids?: NonNullable<Json>
           round_type?: string
           started_at?: string
           status?: string
