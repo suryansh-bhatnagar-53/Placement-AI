@@ -232,7 +232,7 @@ function Setup() {
             {t("interview.setup.summary", {
               rounds: selectedRole.rounds.length,
               questions: selectedRole.rounds.reduce((sum, round) => sum + EXPECTED_COUNTS[round], 0),
-              minutes: Math.round(selectedRole.rounds.reduce((sum, round) => sum + EXPECTED_COUNTS[round] * ({ coding: 120, writing: 120, case_study: 180, behavioral: 120, domain_quiz: 30 }[round]), 0) / 60),
+                minutes: Math.round(selectedRole.rounds.reduce((sum, round) => sum + EXPECTED_COUNTS[round] * ({ coding: 120, writing: 120, case_study: 180, behavioral: 120, domain_quiz: 30 }[round]), 0) / 60),
             })}
           </p>
         ) : null}

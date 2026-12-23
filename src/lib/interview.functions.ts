@@ -51,6 +51,13 @@ export const startInterview = createServerFn({ method: "POST" })
     if (configuredRounds.includes("coding") && !roleConfig.uses_code) {
       throw new Error("Coding rounds are reserved for technical roles.");
     }
+    const nonCodingRole = ["DA", "PM", "BA"].includes(data.role);
+    if (nonCodingRole && (data.languages.length !== 1 || data.languages[0] !== "none")) {
+      throw new Error("Choose English (Plain Language) for this role.");
+    }
+    if (!nonCodingRole && data.languages.some((language) => language === "none")) {
+      throw new Error("Choose a programming language for this role.");
+    }
 
     const roundQuestionIds: Record<string, number[]> = {};
     const questionIds: number[] = [];
@@ -93,7 +100,10 @@ export const getSessionState = createServerFn({ method: "POST" })
     if (!session) throw new Error("Interview not found");
 
     const ids = (session.question_ids as number[]) ?? [];
-    const roundIds = (session.round_question_ids as Record<string, number[]>) ?? {};
+    const storedRoundIds = (session.round_question_ids as Record<string, number[]>) ?? {};
+    const roundIds = Object.keys(storedRoundIds).length
+      ? storedRoundIds
+      : { [session.round_type]: ids };
     const rounds = Object.entries(roundIds).map(([type, questionIds]) => ({
       type: type as RoundType,
       question_ids: questionIds,
